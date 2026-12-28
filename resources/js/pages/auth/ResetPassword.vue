@@ -78,7 +78,8 @@ const inputEmail = ref(props.email);
 
             <Button
                 type="submit"
-                class="mt-4 w-full"
+                size="lg"
+                class="mt-2 w-full"
                 :disabled="processing"
                 data-test="reset-password-button"
             >

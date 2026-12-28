@@ -18,7 +18,7 @@ defineProps<Props>();
         :tabindex="tabindex"
         :method="method"
         :as="as"
-        class="text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
+        class="font-medium text-brand-600 transition-colors hover:text-brand-700 hover:underline hover:underline-offset-4 dark:text-brand-400 dark:hover:text-brand-300"
     >
         <slot />
     </Link>

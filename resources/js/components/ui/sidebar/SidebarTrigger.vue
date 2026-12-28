@@ -16,13 +16,14 @@ const { isMobile, state, toggleSidebar } = useSidebar()
   <Button
     data-sidebar="trigger"
     data-slot="sidebar-trigger"
-    variant="ghost"
+    variant="outline"
     size="icon"
-    :class="cn('h-7 w-7', props.class)"
+    :aria-expanded="!isMobile && state === 'expanded'"
+    :class="cn('size-10 border-gray-200 text-gray-500 hover:bg-gray-50 hover:text-gray-800 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white', props.class)"
     @click="toggleSidebar"
   >
-    <PanelLeftOpen v-if="isMobile || state === 'collapsed'" />
-    <PanelLeftClose v-else />
+    <PanelLeftOpen v-if="isMobile || state === 'collapsed'" class="size-5" aria-hidden="true" />
+    <PanelLeftClose v-else class="size-5" aria-hidden="true" />
     <span class="sr-only">Toggle sidebar</span>
   </Button>
 </template>

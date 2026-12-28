@@ -26,7 +26,8 @@ defineProps<{
 
     <div
         v-if="status"
-        class="mb-4 text-center text-sm font-medium text-green-600"
+        role="status"
+        class="mb-5 rounded-lg border border-success-100 bg-success-50 px-4 py-3 text-sm font-medium text-success-700 dark:border-success-500/20 dark:bg-success-500/10 dark:text-success-500"
     >
         {{ status }}
     </div>
@@ -34,7 +35,9 @@ defineProps<{
     <div class="space-y-6">
         <Form v-bind="email.form()" v-slot="{ errors, processing }">
             <div class="grid gap-2">
-                <Label for="email">Email address</Label>
+                <Label for="email" class="text-gray-700 dark:text-gray-300">
+                    Email address
+                </Label>
                 <Input
                     id="email"
                     type="email"
@@ -46,8 +49,9 @@ defineProps<{
                 <InputError :message="errors.email" />
             </div>
 
-            <div class="my-6 flex items-center justify-start">
+            <div class="mt-6 flex items-center justify-start">
                 <Button
+                    size="lg"
                     class="w-full"
                     :disabled="processing"
                     data-test="email-password-reset-link-button"
@@ -58,9 +62,11 @@ defineProps<{
             </div>
         </Form>
 
-        <div class="space-x-1 text-center text-sm text-muted-foreground">
-            <span>Or, return to</span>
-            <TextLink :href="login()">log in</TextLink>
-        </div>
+        <p
+            class="text-center text-sm text-gray-600 sm:text-left dark:text-gray-400"
+        >
+            Remember your password?
+            <TextLink :href="login()">Log in</TextLink>
+        </p>
     </div>
 </template>

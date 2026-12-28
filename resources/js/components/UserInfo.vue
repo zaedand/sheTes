@@ -15,24 +15,32 @@ const props = withDefaults(defineProps<Props>(), {
 
 const { getInitials } = useInitials();
 
-// Compute whether we should show the avatar image
-const showAvatar = computed(
-    () => props.user.avatar && props.user.avatar !== '',
+const showAvatar = computed(() =>
+    Boolean(props.user.avatar && props.user.avatar !== ''),
 );
 </script>
 
 <template>
-    <Avatar class="h-8 w-8 overflow-hidden rounded-lg">
+    <Avatar
+        class="size-9 overflow-hidden rounded-full border border-gray-200 dark:border-gray-700"
+    >
         <AvatarImage v-if="showAvatar" :src="user.avatar!" :alt="user.name" />
-        <AvatarFallback class="rounded-lg text-black dark:text-white">
+        <AvatarFallback
+            class="bg-brand-50 text-xs font-semibold text-brand-700 dark:bg-brand-500/20 dark:text-brand-300"
+        >
             {{ getInitials(user.name) }}
         </AvatarFallback>
     </Avatar>
 
-    <div class="grid flex-1 text-left text-sm leading-tight">
-        <span class="truncate font-medium">{{ user.name }}</span>
-        <span v-if="showEmail" class="truncate text-xs text-muted-foreground">{{
-            user.email
-        }}</span>
+    <div class="grid flex-1 text-left leading-tight">
+        <span
+            class="truncate text-sm font-medium text-gray-900 dark:text-white"
+            >{{ user.name }}</span
+        >
+        <span
+            v-if="showEmail"
+            class="truncate text-xs text-gray-500 dark:text-gray-400"
+            >{{ user.email }}</span
+        >
     </div>
 </template>

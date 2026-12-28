@@ -29,11 +29,13 @@ defineOptions({
         v-bind="store.form()"
         :reset-on-success="['password', 'password_confirmation']"
         v-slot="{ errors, processing }"
-        class="flex flex-col gap-6"
+        class="flex flex-col gap-5"
     >
-        <div class="grid gap-6">
+        <div class="grid gap-5">
             <div class="grid gap-2">
-                <Label for="name">Name</Label>
+                <Label for="name" class="text-gray-700 dark:text-gray-300">
+                    Name
+                </Label>
                 <Input
                     id="name"
                     type="text"
@@ -42,13 +44,15 @@ defineOptions({
                     :tabindex="1"
                     autocomplete="name"
                     name="name"
-                    placeholder="Full name"
+                    placeholder="Your name"
                 />
                 <InputError :message="errors.name" />
             </div>
 
             <div class="grid gap-2">
-                <Label for="email">Email address</Label>
+                <Label for="email" class="text-gray-700 dark:text-gray-300">
+                    Email address
+                </Label>
                 <Input
                     id="email"
                     type="email"
@@ -62,28 +66,35 @@ defineOptions({
             </div>
 
             <div class="grid gap-2">
-                <Label for="password">Password</Label>
+                <Label for="password" class="text-gray-700 dark:text-gray-300">
+                    Password
+                </Label>
                 <PasswordInput
                     id="password"
                     required
                     :tabindex="3"
                     autocomplete="new-password"
                     name="password"
-                    placeholder="Password"
+                    placeholder="Create a password"
                     :passwordrules="passwordRules"
                 />
                 <InputError :message="errors.password" />
             </div>
 
             <div class="grid gap-2">
-                <Label for="password_confirmation">Confirm password</Label>
+                <Label
+                    for="password_confirmation"
+                    class="text-gray-700 dark:text-gray-300"
+                >
+                    Confirm password
+                </Label>
                 <PasswordInput
                     id="password_confirmation"
                     required
                     :tabindex="4"
                     autocomplete="new-password"
                     name="password_confirmation"
-                    placeholder="Confirm password"
+                    placeholder="Confirm your password"
                     :passwordrules="passwordRules"
                 />
                 <InputError :message="errors.password_confirmation" />
@@ -91,8 +102,9 @@ defineOptions({
 
             <Button
                 type="submit"
+                size="lg"
                 class="mt-2 w-full"
-                tabindex="5"
+                :tabindex="5"
                 :disabled="processing"
                 data-test="register-user-button"
             >
@@ -101,14 +113,11 @@ defineOptions({
             </Button>
         </div>
 
-        <div class="text-center text-sm text-muted-foreground">
+        <p
+            class="text-center text-sm text-gray-600 sm:text-left dark:text-gray-400"
+        >
             Already have an account?
-            <TextLink
-                :href="login()"
-                class="underline underline-offset-4"
-                :tabindex="6"
-                >Log in</TextLink
-            >
-        </div>
+            <TextLink :href="login()" :tabindex="6">Log in</TextLink>
+        </p>
     </Form>
 </template>

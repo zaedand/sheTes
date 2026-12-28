@@ -18,22 +18,26 @@ defineProps<Props>();
 </script>
 
 <template>
-    <SidebarGroup
-        :class="`group-data-[collapsible=icon]:p-0 ${$props.class || ''}`"
-    >
+    <SidebarGroup :class="`p-0 ${$props.class || ''}`">
         <SidebarGroupContent>
-            <SidebarMenu>
+            <SidebarMenu class="gap-1">
                 <SidebarMenuItem v-for="item in items" :key="item.title">
                     <SidebarMenuButton
-                        class="text-neutral-600 hover:text-neutral-800 dark:text-neutral-300 dark:hover:text-neutral-100"
+                        :tooltip="item.title"
+                        class="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
                         as-child
                     >
                         <a
                             :href="toUrl(item.href)"
                             target="_blank"
                             rel="noopener noreferrer"
+                            class="min-h-11 md:min-h-10"
                         >
-                            <component :is="item.icon" />
+                            <component
+                                :is="item.icon"
+                                class="text-gray-500 dark:text-gray-400"
+                                aria-hidden="true"
+                            />
                             <span>{{ item.title }}</span>
                         </a>
                     </SidebarMenuButton>
