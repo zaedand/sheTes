@@ -22,11 +22,11 @@ const showAvatar = computed(() =>
 
 <template>
     <Avatar
-        class="size-9 overflow-hidden rounded-full border border-gray-200 dark:border-gray-700"
+        class="size-10 overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700"
     >
         <AvatarImage v-if="showAvatar" :src="user.avatar!" :alt="user.name" />
         <AvatarFallback
-            class="bg-brand-50 text-xs font-semibold text-brand-700 dark:bg-brand-500/20 dark:text-brand-300"
+            class="rounded-lg bg-brand-50 text-xs font-semibold text-brand-700 dark:bg-brand-500/20 dark:text-brand-300"
         >
             {{ getInitials(user.name) }}
         </AvatarFallback>
@@ -34,13 +34,15 @@ const showAvatar = computed(() =>
 
     <div class="grid flex-1 text-left leading-tight">
         <span
-            class="truncate text-sm font-medium text-gray-900 dark:text-white"
-            >{{ user.name }}</span
+            class="truncate text-sm font-medium text-gray-800 dark:text-white/90"
         >
+            {{ user.name }}
+        </span>
         <span
             v-if="showEmail"
-            class="truncate text-xs text-gray-500 dark:text-gray-400"
-            >{{ user.email }}</span
+            class="mt-0.5 truncate text-xs text-gray-500 dark:text-gray-400"
         >
+            {{ user.email }}
+        </span>
     </div>
 </template>

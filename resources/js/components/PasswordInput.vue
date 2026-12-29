@@ -38,7 +38,9 @@ defineExpose({
                     'absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-lg text-gray-500 transition-colors hover:text-gray-800 focus-visible:ring-3 focus-visible:ring-brand-500/25 focus-visible:outline-none dark:text-gray-400 dark:hover:text-white',
                 )
             "
-            :aria-label="showPassword ? 'Hide password' : 'Show password'"
+            :aria-label="
+                showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'
+            "
         >
             <EyeOff v-if="showPassword" class="size-4.5" aria-hidden="true" />
             <Eye v-else class="size-4.5" aria-hidden="true" />

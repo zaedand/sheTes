@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { router } from '@inertiajs/vue3';
 import { KeyRound } from '@lucide/vue';
+import { toast } from 'vue-sonner';
 import { destroy } from '@/actions/Laravel/Passkeys/Http/Controllers/PasskeyRegistrationController';
+import ComponentCard from '@/components/common/ComponentCard.vue';
 import PasskeyItem from '@/components/PasskeyItem.vue';
 import PasskeyRegister from '@/components/PasskeyRegister.vue';
 import type { Passkey } from '@/types/auth';
@@ -16,33 +18,33 @@ withDefaults(defineProps<Props>(), {
     passkeys: () => [],
 });
 
-const handleDelete = (id: number, onError: () => void) => {
+const handleDelete = (id: number, onDone: () => void) => {
     router.delete(destroy.url(id), {
         preserveScroll: true,
-        onError,
+        onSuccess: () => {
+            toast.success('Passkey berhasil dihapus.');
+            onDone();
+        },
+        onError: () => {
+            toast.error('Gagal menghapus passkey.');
+            onDone();
+        },
     });
 };
 
 const handleRegisterSuccess = () => {
+    toast.success('Passkey berhasil didaftarkan.');
     router.reload();
 };
 </script>
 
 <template>
-    <section
+    <ComponentCard
         v-if="canManagePasskeys"
-        class="rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/[0.03]"
+        title="Passkey"
+        description="Kelola passkey yang terdaftar untuk masuk tanpa kata sandi."
     >
-        <div class="border-b border-gray-100 px-6 py-5 dark:border-gray-800">
-            <h2 class="text-base font-semibold text-gray-900 dark:text-white">
-                Passkeys
-            </h2>
-            <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                Manage passkeys registered for passwordless sign-in.
-            </p>
-        </div>
-
-        <div class="space-y-5 p-6">
+        <div class="space-y-5">
             <div class="divide-y divide-gray-100 dark:divide-gray-800">
                 <template v-if="passkeys.length">
                     <PasskeyItem
@@ -65,16 +67,16 @@ const handleRegisterSuccess = () => {
                     <p
                         class="text-sm font-medium text-gray-900 dark:text-white"
                     >
-                        No passkeys registered yet
+                        Belum ada passkey terdaftar
                     </p>
                     <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                        Add a passkey below to sign in without typing your
-                        password.
+                        Tambahkan passkey di bawah ini untuk masuk tanpa
+                        mengetik kata sandi.
                     </p>
                 </div>
             </div>
 
             <PasskeyRegister @success="handleRegisterSuccess" />
         </div>
-    </section>
+    </ComponentCard>
 </template>

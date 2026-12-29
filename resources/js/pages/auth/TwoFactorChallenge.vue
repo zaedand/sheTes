@@ -18,18 +18,18 @@ const code = ref<string>('');
 const authConfigContent = computed<TwoFactorConfigContent>(() => {
     if (showRecoveryInput.value) {
         return {
-            title: 'Recovery code',
+            title: 'Kode pemulihan',
             description:
-                'Please confirm access to your account by entering one of your emergency recovery codes.',
-            buttonText: 'login using an authentication code',
+                'Konfirmasi akses ke akun Anda dengan memasukkan salah satu kode pemulihan darurat.',
+            buttonText: 'masuk menggunakan kode autentikasi',
         };
     }
 
     return {
-        title: 'Authentication code',
+        title: 'Kode autentikasi',
         description:
-            'Enter the authentication code provided by your authenticator application.',
-        buttonText: 'login using a recovery code',
+            'Masukkan kode autentikasi dari aplikasi autentikator Anda.',
+        buttonText: 'masuk menggunakan kode pemulihan',
     };
 });
 
@@ -48,7 +48,7 @@ const toggleRecoveryMode = (clearErrors: () => void): void => {
 </script>
 
 <template>
-    <Head title="Two-factor authentication" />
+    <Head title="Autentikasi dua faktor" />
 
     <div class="space-y-6">
         <template v-if="!showRecoveryInput">
@@ -87,12 +87,13 @@ const toggleRecoveryMode = (clearErrors: () => void): void => {
                     size="lg"
                     class="w-full"
                     :disabled="processing"
-                    >Continue</Button
                 >
+                    Lanjutkan
+                </Button>
                 <div
                     class="text-center text-sm text-gray-600 dark:text-gray-400"
                 >
-                    <span>or you can </span>
+                    <span>atau Anda dapat </span>
                     <button
                         type="button"
                         class="font-medium text-brand-600 underline-offset-4 hover:text-brand-700 hover:underline dark:text-brand-400 dark:hover:text-brand-300"
@@ -114,7 +115,7 @@ const toggleRecoveryMode = (clearErrors: () => void): void => {
                 <Input
                     name="recovery_code"
                     type="text"
-                    placeholder="Enter recovery code"
+                    placeholder="Masukkan kode pemulihan"
                     v-focus
                     required
                 />
@@ -124,13 +125,14 @@ const toggleRecoveryMode = (clearErrors: () => void): void => {
                     size="lg"
                     class="w-full"
                     :disabled="processing"
-                    >Continue</Button
                 >
+                    Lanjutkan
+                </Button>
 
                 <div
                     class="text-center text-sm text-gray-600 dark:text-gray-400"
                 >
-                    <span>or you can </span>
+                    <span>atau Anda dapat </span>
                     <button
                         type="button"
                         class="font-medium text-brand-600 underline-offset-4 hover:text-brand-700 hover:underline dark:text-brand-400 dark:hover:text-brand-300"

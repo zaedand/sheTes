@@ -1,20 +1,27 @@
 <script setup lang="ts">
 import { Monitor, Moon, Sun } from '@lucide/vue';
+import { toast } from 'vue-sonner';
+import type { Appearance } from '@/composables/useAppearance';
 import { useAppearance } from '@/composables/useAppearance';
 
 const { appearance, updateAppearance } = useAppearance();
 
 const tabs = [
-    { value: 'light', Icon: Sun, label: 'Light' },
-    { value: 'dark', Icon: Moon, label: 'Dark' },
-    { value: 'system', Icon: Monitor, label: 'System' },
+    { value: 'light', Icon: Sun, label: 'Terang' },
+    { value: 'dark', Icon: Moon, label: 'Gelap' },
+    { value: 'system', Icon: Monitor, label: 'Sistem' },
 ] as const;
+
+const selectTheme = (value: Appearance, label: string) => {
+    updateAppearance(value);
+    toast.success(`Tema diubah ke mode ${label.toLowerCase()}.`);
+};
 </script>
 
 <template>
     <div
         role="radiogroup"
-        aria-label="Theme appearance"
+        aria-label="Tema tampilan"
         class="inline-flex flex-wrap gap-1 rounded-xl border border-gray-200 bg-gray-100 p-1 dark:border-gray-800 dark:bg-gray-900"
     >
         <button
@@ -23,7 +30,7 @@ const tabs = [
             type="button"
             role="radio"
             :aria-checked="appearance === value"
-            @click="updateAppearance(value)"
+            @click="selectTheme(value, label)"
             :class="[
                 'flex min-h-10 items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-brand-500/25',
                 appearance === value

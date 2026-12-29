@@ -60,42 +60,44 @@ const handleCancel = () => {
 </script>
 
 <template>
-    <div v-if="!isSupported" class="text-sm text-muted-foreground">
-        Passkeys are not supported in this browser.
+    <div v-if="!isSupported" class="text-sm text-gray-500 dark:text-gray-400">
+        Passkey tidak didukung di peramban ini.
     </div>
 
     <Button v-else-if="!showForm" variant="outline" @click="showForm = true">
-        Add passkey
+        Tambah passkey
     </Button>
 
     <form
         v-else
         @submit="handleSubmit"
-        class="space-y-4 rounded-lg border border-border bg-muted/50 p-4"
+        class="space-y-4 rounded-xl border border-gray-200 bg-gray-50 p-4 dark:border-gray-800 dark:bg-gray-900/50"
     >
         <div class="grid gap-2">
-            <Label for="passkey-name">Passkey name</Label>
+            <Label for="passkey-name" class="text-gray-700 dark:text-gray-300">
+                Nama passkey
+            </Label>
             <Input
                 id="passkey-name"
                 type="text"
                 v-model="name"
-                placeholder="e.g., MacBook Pro, iPhone"
-                class="mt-1 block w-full border-foreground/20"
+                placeholder="Contoh: Ponsel kerja, Laptop"
+                class="block w-full"
                 v-focus
             />
-            <p class="text-xs text-muted-foreground">
-                A name helps you identify this passkey later.
+            <p class="text-xs text-gray-500 dark:text-gray-400">
+                Nama membantu Anda mengenali passkey ini nantinya.
             </p>
         </div>
 
         <InputError v-if="error" :message="error" />
 
-        <div class="flex gap-2">
+        <div class="flex flex-wrap gap-2">
             <Button type="submit" :disabled="isLoading || !name.trim()">
-                {{ isLoading ? 'Registering...' : 'Register passkey' }}
+                {{ isLoading ? 'Mendaftarkan...' : 'Daftarkan passkey' }}
             </Button>
             <Button type="button" variant="ghost" @click="handleCancel">
-                Cancel
+                Batal
             </Button>
         </div>
     </form>

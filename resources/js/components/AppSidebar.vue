@@ -25,7 +25,7 @@ import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
     {
-        title: 'Dashboard',
+        title: 'Dasbor',
         href: dashboard(),
         icon: LayoutGrid,
     },
@@ -33,17 +33,17 @@ const mainNavItems: NavItem[] = [
 
 const accountNavItems: NavItem[] = [
     {
-        title: 'Profile',
+        title: 'Profil',
         href: editProfile(),
         icon: UserRound,
     },
     {
-        title: 'Security',
+        title: 'Keamanan',
         href: editSecurity(),
         icon: ShieldCheck,
     },
     {
-        title: 'Appearance',
+        title: 'Tampilan',
         href: editAppearance(),
         icon: Palette,
     },
@@ -51,12 +51,12 @@ const accountNavItems: NavItem[] = [
 
 const footerNavItems: NavItem[] = [
     {
-        title: 'Repository',
+        title: 'Repositori',
         href: 'https://github.com/laravel/vue-starter-kit',
         icon: FolderGit2,
     },
     {
-        title: 'Documentation',
+        title: 'Dokumentasi',
         href: 'https://laravel.com/docs/starter-kits#vue',
         icon: BookOpen,
     },
@@ -77,14 +77,14 @@ const footerNavItems: NavItem[] = [
         </SidebarHeader>
 
         <SidebarContent
-            class="custom-scrollbar gap-6 px-4 py-6 group-data-[collapsible=icon]:px-2"
+            class="custom-scrollbar gap-6 px-5 py-6 group-data-[collapsible=icon]:px-2"
         >
             <NavMain label="Menu" :items="mainNavItems" />
-            <NavMain label="Account" :items="accountNavItems" />
+            <NavMain label="Akun" :items="accountNavItems" />
         </SidebarContent>
 
         <SidebarFooter
-            class="border-t border-gray-100 px-4 py-4 group-data-[collapsible=icon]:px-2 dark:border-gray-800/80"
+            class="border-t border-gray-100 px-5 py-4 group-data-[collapsible=icon]:px-2 dark:border-gray-800/80"
         >
             <NavFooter :items="footerNavItems" />
         </SidebarFooter>

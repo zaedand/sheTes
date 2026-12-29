@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 import { Palette, ShieldCheck, UserRound } from '@lucide/vue';
-import Heading from '@/components/Heading.vue';
+import PageBreadcrumb from '@/components/common/PageBreadcrumb.vue';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import { toUrl } from '@/lib/utils';
 import { edit as editAppearance } from '@/routes/appearance';
@@ -11,17 +11,17 @@ import type { NavItem } from '@/types';
 
 const sidebarNavItems: NavItem[] = [
     {
-        title: 'Profile',
+        title: 'Profil',
         href: editProfile(),
         icon: UserRound,
     },
     {
-        title: 'Security',
+        title: 'Keamanan',
         href: editSecurity(),
         icon: ShieldCheck,
     },
     {
-        title: 'Appearance',
+        title: 'Tampilan',
         href: editAppearance(),
         icon: Palette,
     },
@@ -31,17 +31,14 @@ const { isCurrentOrParentUrl } = useCurrentUrl();
 </script>
 
 <template>
-    <div class="space-y-6">
-        <Heading
-            title="Settings"
-            description="Manage your profile, security preferences, and theme appearance."
-        />
+    <div>
+        <PageBreadcrumb page-title="Pengaturan" />
 
         <div class="flex flex-col gap-6 lg:flex-row lg:items-start">
             <aside class="w-full lg:w-60 lg:shrink-0">
                 <nav
                     class="flex flex-row flex-wrap gap-1 rounded-2xl border border-gray-200 bg-white p-2 lg:flex-col dark:border-gray-800 dark:bg-white/[0.03]"
-                    aria-label="Settings navigation"
+                    aria-label="Navigasi pengaturan"
                 >
                     <Link
                         v-for="item in sidebarNavItems"

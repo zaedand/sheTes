@@ -30,7 +30,10 @@ defineProps<{
                 class="flex items-center gap-2 self-center font-medium"
             >
                 <div class="flex h-9 w-9 items-center justify-center">
-                    <AppLogoIcon class="size-9 dark:invert" aria-hidden="true" />
+                    <AppLogoIcon
+                        class="size-9 dark:invert"
+                        aria-hidden="true"
+                    />
                 </div>
             </Link>
 

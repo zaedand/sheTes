@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { Form, Head } from '@inertiajs/vue3';
+import { toast } from 'vue-sonner';
 import SecurityController from '@/actions/App/Http/Controllers/Settings/SecurityController';
+import ComponentCard from '@/components/common/ComponentCard.vue';
 import InputError from '@/components/InputError.vue';
 import type { Props as ManagePasskeysProps } from '@/components/ManagePasskeys.vue';
 import ManagePasskeys from '@/components/ManagePasskeys.vue';
@@ -23,31 +25,29 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Security settings',
+                title: 'Pengaturan keamanan',
                 href: edit(),
             },
         ],
     },
 });
+
+const handlePasswordSuccess = () => {
+    toast.success('Kata sandi berhasil diperbarui.');
+};
+
+const handlePasswordError = () => {
+    toast.error('Gagal memperbarui kata sandi. Periksa kembali isian Anda.');
+};
 </script>
 
 <template>
-    <Head title="Security settings" />
+    <Head title="Pengaturan keamanan" />
 
-    <h1 class="sr-only">Security settings</h1>
-
-    <section
-        class="rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/[0.03]"
+    <ComponentCard
+        title="Ubah kata sandi"
+        description="Gunakan kata sandi yang panjang dan unik untuk menjaga keamanan akun Anda."
     >
-        <div class="border-b border-gray-100 px-6 py-5 dark:border-gray-800">
-            <h2 class="text-base font-semibold text-gray-900 dark:text-white">
-                Update password
-            </h2>
-            <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                Use a long, unique password to keep your account protected.
-            </p>
-        </div>
-
         <Form
             v-bind="SecurityController.update.form()"
             :options="{
@@ -59,7 +59,9 @@ defineOptions({
                 'password_confirmation',
                 'current_password',
             ]"
-            class="max-w-xl space-y-5 p-6"
+            class="max-w-xl space-y-5"
+            @success="handlePasswordSuccess"
+            @error="handlePasswordError"
             v-slot="{ errors, processing }"
         >
             <div class="grid gap-2">
@@ -67,28 +69,28 @@ defineOptions({
                     for="current_password"
                     class="text-gray-700 dark:text-gray-300"
                 >
-                    Current password
+                    Kata sandi saat ini
                 </Label>
                 <PasswordInput
                     id="current_password"
                     name="current_password"
                     class="block w-full"
                     autocomplete="current-password"
-                    placeholder="Current password"
+                    placeholder="Kata sandi saat ini"
                 />
                 <InputError :message="errors.current_password" />
             </div>
 
             <div class="grid gap-2">
                 <Label for="password" class="text-gray-700 dark:text-gray-300">
-                    New password
+                    Kata sandi baru
                 </Label>
                 <PasswordInput
                     id="password"
                     name="password"
                     class="block w-full"
                     autocomplete="new-password"
-                    placeholder="New password"
+                    placeholder="Kata sandi baru"
                     :passwordrules="props.passwordRules"
                 />
                 <InputError :message="errors.password" />
@@ -99,14 +101,14 @@ defineOptions({
                     for="password_confirmation"
                     class="text-gray-700 dark:text-gray-300"
                 >
-                    Confirm password
+                    Konfirmasi kata sandi
                 </Label>
                 <PasswordInput
                     id="password_confirmation"
                     name="password_confirmation"
                     class="block w-full"
                     autocomplete="new-password"
-                    placeholder="Confirm password"
+                    placeholder="Ulangi kata sandi baru"
                     :passwordrules="props.passwordRules"
                 />
                 <InputError :message="errors.password_confirmation" />
@@ -117,11 +119,11 @@ defineOptions({
                     :disabled="processing"
                     data-test="update-password-button"
                 >
-                    Save password
+                    Simpan kata sandi
                 </Button>
             </div>
         </Form>
-    </section>
+    </ComponentCard>
 
     <ManageTwoFactor
         :canManageTwoFactor="canManageTwoFactor"

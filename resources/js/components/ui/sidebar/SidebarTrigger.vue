@@ -24,6 +24,6 @@ const { isMobile, state, toggleSidebar } = useSidebar()
   >
     <PanelLeftOpen v-if="isMobile || state === 'collapsed'" class="size-5" aria-hidden="true" />
     <PanelLeftClose v-else class="size-5" aria-hidden="true" />
-    <span class="sr-only">Toggle sidebar</span>
+    <span class="sr-only">Buka atau tutup sidebar</span>
   </Button>
 </template>

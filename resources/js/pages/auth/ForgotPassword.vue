@@ -11,8 +11,9 @@ import { email } from '@/routes/password';
 
 defineOptions({
     layout: {
-        title: 'Forgot password',
-        description: 'Enter your email to receive a password reset link',
+        title: 'Lupa kata sandi',
+        description:
+            'Masukkan email Anda untuk menerima tautan reset kata sandi.',
     },
 });
 
@@ -22,7 +23,7 @@ defineProps<{
 </script>
 
 <template>
-    <Head title="Forgot password" />
+    <Head title="Lupa kata sandi" />
 
     <div
         v-if="status"
@@ -36,7 +37,7 @@ defineProps<{
         <Form v-bind="email.form()" v-slot="{ errors, processing }">
             <div class="grid gap-2">
                 <Label for="email" class="text-gray-700 dark:text-gray-300">
-                    Email address
+                    Alamat email
                 </Label>
                 <Input
                     id="email"
@@ -57,7 +58,7 @@ defineProps<{
                     data-test="email-password-reset-link-button"
                 >
                     <Spinner v-if="processing" />
-                    Email password reset link
+                    Kirim tautan reset kata sandi
                 </Button>
             </div>
         </Form>
@@ -65,8 +66,8 @@ defineProps<{
         <p
             class="text-center text-sm text-gray-600 sm:text-left dark:text-gray-400"
         >
-            Remember your password?
-            <TextLink :href="login()">Log in</TextLink>
+            Ingat kata sandi Anda?
+            <TextLink :href="login()">Masuk</TextLink>
         </p>
     </div>
 </template>

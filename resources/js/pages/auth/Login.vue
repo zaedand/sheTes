@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Form, Head } from '@inertiajs/vue3';
 import InputError from '@/components/InputError.vue';
+import PasskeyVerify from '@/components/PasskeyVerify.vue';
 import PasswordInput from '@/components/PasswordInput.vue';
 import TextLink from '@/components/TextLink.vue';
 import { Button } from '@/components/ui/button';
@@ -11,12 +12,11 @@ import { Spinner } from '@/components/ui/spinner';
 import { register } from '@/routes';
 import { store } from '@/routes/login';
 import { request } from '@/routes/password';
-import PasskeyVerify from '@/components/PasskeyVerify.vue';
 
 defineOptions({
     layout: {
-        title: 'Log in to your account',
-        description: 'Enter your email and password below to log in',
+        title: 'Masuk ke akun Anda',
+        description: 'Masukkan email dan kata sandi Anda untuk melanjutkan.',
     },
 });
 
@@ -27,7 +27,7 @@ defineProps<{
 </script>
 
 <template>
-    <Head title="Log in" />
+    <Head title="Masuk" />
 
     <div
         v-if="status"
@@ -37,7 +37,11 @@ defineProps<{
         {{ status }}
     </div>
 
-    <PasskeyVerify />
+    <PasskeyVerify
+        label="Masuk dengan passkey"
+        loading-label="Memverifikasi..."
+        separator="Atau masuk dengan email"
+    />
 
     <Form
         v-bind="store.form()"
@@ -48,7 +52,7 @@ defineProps<{
         <div class="grid gap-5">
             <div class="grid gap-2">
                 <Label for="email" class="text-gray-700 dark:text-gray-300">
-                    Email address
+                    Alamat email
                 </Label>
                 <Input
                     id="email"
@@ -69,7 +73,7 @@ defineProps<{
                         for="password"
                         class="text-gray-700 dark:text-gray-300"
                     >
-                        Password
+                        Kata sandi
                     </Label>
                     <TextLink
                         v-if="canResetPassword"
@@ -77,7 +81,7 @@ defineProps<{
                         class="text-sm"
                         :tabindex="5"
                     >
-                        Forgot your password?
+                        Lupa kata sandi?
                     </TextLink>
                 </div>
                 <PasswordInput
@@ -86,7 +90,7 @@ defineProps<{
                     required
                     :tabindex="2"
                     autocomplete="current-password"
-                    placeholder="Enter your password"
+                    placeholder="Masukkan kata sandi"
                 />
                 <InputError :message="errors.password" />
             </div>
@@ -97,7 +101,7 @@ defineProps<{
                     class="flex items-center gap-2.5 text-sm font-normal text-gray-700 dark:text-gray-300"
                 >
                     <Checkbox id="remember" name="remember" :tabindex="3" />
-                    <span>Keep me logged in</span>
+                    <span>Ingat saya</span>
                 </Label>
             </div>
 
@@ -110,15 +114,15 @@ defineProps<{
                 data-test="login-button"
             >
                 <Spinner v-if="processing" />
-                Log in
+                Masuk
             </Button>
         </div>
 
         <p
             class="text-center text-sm text-gray-600 sm:text-left dark:text-gray-400"
         >
-            Don't have an account?
-            <TextLink :href="register()" :tabindex="6">Sign up</TextLink>
+            Belum punya akun?
+            <TextLink :href="register()" :tabindex="6">Daftar</TextLink>
         </p>
     </Form>
 </template>

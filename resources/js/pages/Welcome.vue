@@ -9,7 +9,7 @@ import { useAppearance } from '@/composables/useAppearance';
 import { dashboard, home, login, register } from '@/routes';
 
 const page = usePage();
-const appName = computed(() => page.props.name || 'Laravel');
+const appName = computed(() => page.props.name || 'Anzen Information System');
 const user = computed(() => page.props.auth.user);
 const { resolvedAppearance, updateAppearance } = useAppearance();
 const isDark = computed(() => resolvedAppearance.value === 'dark');
@@ -20,14 +20,15 @@ const toggleTheme = () => {
 
 const resources = [
     {
-        title: 'Laravel Documentation',
-        description: 'Guides, routing, security, and API reference.',
+        title: 'Dokumentasi Laravel',
+        description:
+            'Panduan routing, keamanan, autentikasi, dan referensi API.',
         href: 'https://laravel.com/docs',
         icon: BookOpen,
     },
     {
         title: 'Laracasts',
-        description: 'Video tutorials covering Laravel and Vue.',
+        description: 'Video tutorial Laravel, Inertia.js, dan Vue 3.',
         href: 'https://laracasts.com',
         icon: PlayCircle,
     },
@@ -35,20 +36,20 @@ const resources = [
 </script>
 
 <template>
-    <Head title="Welcome" />
+    <Head title="Beranda" />
 
     <div
-        class="flex min-h-svh flex-col bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-white"
+        class="flex min-h-svh flex-col bg-gray-50 text-gray-800 dark:bg-gray-950 dark:text-white/90"
     >
-        <!-- Header matching TailAdmin top bar -->
+        <!-- Header bergaya TailAdmin -->
         <header
             class="sticky top-0 z-30 border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900"
         >
             <div
-                class="mx-auto flex h-18 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6"
+                class="mx-auto flex h-18 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6"
             >
                 <Link
-                    :href="home()"
+                    :href="user ? dashboard() : home()"
                     class="flex items-center gap-3 rounded-lg focus-visible:ring-3 focus-visible:ring-brand-500/25 focus-visible:outline-none"
                 >
                     <AppLogo />
@@ -56,7 +57,7 @@ const resources = [
 
                 <nav
                     class="flex items-center gap-2 sm:gap-3"
-                    aria-label="Primary navigation"
+                    aria-label="Navigasi utama"
                 >
                     <Button
                         variant="outline"
@@ -64,8 +65,8 @@ const resources = [
                         class="size-11 rounded-full border-gray-200 text-gray-600 md:size-10 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300"
                         :aria-label="
                             isDark
-                                ? 'Switch to light mode'
-                                : 'Switch to dark mode'
+                                ? 'Ganti ke mode terang'
+                                : 'Ganti ke mode gelap'
                         "
                         @click="toggleTheme"
                     >
@@ -74,52 +75,53 @@ const resources = [
                     </Button>
 
                     <Button v-if="user" as-child>
-                        <Link :href="dashboard()">Open dashboard</Link>
+                        <Link :href="dashboard()">Buka dasbor</Link>
                     </Button>
                     <template v-else>
                         <Button as-child variant="outline">
-                            <Link :href="login()">Log in</Link>
+                            <Link :href="login()">Masuk</Link>
                         </Button>
                         <Button as-child>
-                            <Link :href="register()">Register</Link>
+                            <Link :href="register()">Daftar</Link>
                         </Button>
                     </template>
                 </nav>
             </div>
         </header>
 
-        <!-- Main content -->
+        <!-- Konten utama -->
         <main
-            class="mx-auto flex w-full max-w-6xl flex-1 items-center px-4 py-12 sm:px-6 lg:py-16"
+            class="mx-auto flex w-full max-w-6xl flex-1 items-center px-4 py-10 sm:px-6 lg:py-16"
         >
             <div
                 class="grid w-full grid-cols-1 overflow-hidden rounded-2xl border border-gray-200 bg-white lg:grid-cols-12 dark:border-gray-800 dark:bg-white/[0.03]"
             >
                 <div
-                    class="flex flex-col justify-center p-8 sm:p-12 lg:col-span-7"
+                    class="flex flex-col justify-center p-7 sm:p-12 lg:col-span-7"
                 >
                     <h1
-                        class="text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white"
+                        class="text-3xl font-semibold tracking-tight text-gray-800 sm:text-4xl dark:text-white/90"
                     >
                         {{ appName }}
                     </h1>
                     <p
-                        class="mt-3 max-w-lg text-base leading-relaxed text-gray-600 dark:text-gray-400"
+                        class="mt-3 max-w-lg text-base leading-relaxed text-gray-500 dark:text-gray-400"
                     >
-                        Built with Laravel, Inertia.js, Vue 3, and Tailwind CSS.
-                        Sign in to access your dashboard and account settings.
+                        Platform digitalisasi proses keselamatan kerja
+                        Departemen SHE, PT Fuji Seat Indonesia, Plant Suryacipta
+                        2.
                     </p>
 
                     <div class="mt-8 flex flex-wrap gap-3">
                         <Button v-if="user" as-child size="lg">
-                            <Link :href="dashboard()">Go to dashboard</Link>
+                            <Link :href="dashboard()">Buka dasbor</Link>
                         </Button>
                         <template v-else>
                             <Button as-child size="lg">
-                                <Link :href="login()">Log in to account</Link>
+                                <Link :href="login()">Masuk ke akun</Link>
                             </Button>
                             <Button as-child variant="outline" size="lg">
-                                <Link :href="register()">Create account</Link>
+                                <Link :href="register()">Buat akun</Link>
                             </Button>
                         </template>
                     </div>
@@ -143,7 +145,7 @@ const resources = [
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-1.5">
                                     <span
-                                        class="text-sm font-medium text-gray-900 dark:text-white"
+                                        class="text-sm font-medium text-gray-800 dark:text-white/90"
                                     >
                                         {{ resource.title }}
                                     </span>
@@ -153,7 +155,7 @@ const resources = [
                                     />
                                 </div>
                                 <p
-                                    class="mt-1 text-xs leading-relaxed text-gray-600 dark:text-gray-400"
+                                    class="mt-1 text-xs leading-relaxed text-gray-500 dark:text-gray-400"
                                 >
                                     {{ resource.description }}
                                 </p>
@@ -162,7 +164,7 @@ const resources = [
                     </div>
                 </div>
 
-                <!-- Right panel matching TailAdmin brand navy -->
+                <!-- Panel brand kanan bergaya TailAdmin -->
                 <div
                     class="flex flex-col items-center justify-center bg-brand-950 p-10 text-center lg:col-span-5 dark:border-t dark:border-gray-800 dark:bg-gray-900 lg:dark:border-t-0 lg:dark:border-l"
                 >
@@ -170,7 +172,7 @@ const resources = [
                         class="mb-5 flex size-14 items-center justify-center rounded-2xl bg-brand-500 text-white shadow-theme-md"
                     >
                         <AppLogoIcon
-                            class="size-10 invert"
+                            class="size-8 fill-current"
                             aria-hidden="true"
                         />
                     </div>
@@ -180,8 +182,8 @@ const resources = [
                     <p
                         class="mt-2 max-w-xs text-sm leading-relaxed text-brand-100/80 dark:text-gray-400"
                     >
-                        Ready for admin views, forms, and reports in light and
-                        dark mode.
+                        IBPR, Temuan SHE/KY, Pelatihan KYT, dan Peralatan
+                        Pemadam Kebakaran.
                     </p>
                 </div>
             </div>
@@ -200,7 +202,7 @@ const resources = [
                     rel="noopener noreferrer"
                     class="hover:text-gray-900 hover:underline dark:hover:text-white"
                 >
-                    Starter kit docs
+                    Dokumentasi starter kit
                 </a>
             </div>
         </footer>

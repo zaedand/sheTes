@@ -26,13 +26,13 @@ defineProps<Props>();
 </script>
 
 <template>
-    <DropdownMenuLabel class="px-2.5 py-2 font-normal">
+    <DropdownMenuLabel class="px-2 py-2 font-normal">
         <div class="flex items-center gap-3 text-left text-sm">
             <UserInfo :user="user" :show-email="true" />
         </div>
     </DropdownMenuLabel>
-    <DropdownMenuSeparator class="bg-gray-200 dark:bg-gray-800" />
-    <DropdownMenuGroup>
+    <DropdownMenuSeparator class="my-1.5 bg-gray-100 dark:bg-gray-800" />
+    <DropdownMenuGroup class="space-y-0.5">
         <DropdownMenuItem :as-child="true">
             <Link
                 class="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-200 dark:hover:bg-white/5 dark:hover:text-white"
@@ -43,7 +43,7 @@ defineProps<Props>();
                     class="size-4 text-gray-500 dark:text-gray-400"
                     aria-hidden="true"
                 />
-                Profile settings
+                Pengaturan profil
             </Link>
         </DropdownMenuItem>
         <DropdownMenuItem :as-child="true">
@@ -56,7 +56,7 @@ defineProps<Props>();
                     class="size-4 text-gray-500 dark:text-gray-400"
                     aria-hidden="true"
                 />
-                Security
+                Keamanan
             </Link>
         </DropdownMenuItem>
         <DropdownMenuItem :as-child="true">
@@ -69,11 +69,11 @@ defineProps<Props>();
                     class="size-4 text-gray-500 dark:text-gray-400"
                     aria-hidden="true"
                 />
-                Appearance
+                Tampilan
             </Link>
         </DropdownMenuItem>
     </DropdownMenuGroup>
-    <DropdownMenuSeparator class="bg-gray-200 dark:bg-gray-800" />
+    <DropdownMenuSeparator class="my-1.5 bg-gray-100 dark:bg-gray-800" />
     <DropdownMenuItem :as-child="true">
         <Link
             class="dark:text-error-400 flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-error-600 hover:bg-error-50 hover:text-error-700 dark:hover:bg-error-500/10"
@@ -83,7 +83,7 @@ defineProps<Props>();
             data-test="logout-button"
         >
             <LogOut class="size-4" aria-hidden="true" />
-            Log out
+            Keluar
         </Link>
     </DropdownMenuItem>
 </template>

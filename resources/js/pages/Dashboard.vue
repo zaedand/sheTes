@@ -10,6 +10,8 @@ import {
     UserRound,
 } from '@lucide/vue';
 import { computed } from 'vue';
+import ComponentCard from '@/components/common/ComponentCard.vue';
+import PageBreadcrumb from '@/components/common/PageBreadcrumb.vue';
 import { Button } from '@/components/ui/button';
 import { dashboard } from '@/routes';
 import { edit as editAppearance } from '@/routes/appearance';
@@ -20,7 +22,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Dashboard',
+                title: 'Dasbor',
                 href: dashboard(),
             },
         ],
@@ -33,20 +35,20 @@ const isEmailVerified = computed(() => Boolean(user.value?.email_verified_at));
 
 const quickLinks = [
     {
-        title: 'Profile settings',
-        description: 'Update your display name and email address.',
+        title: 'Pengaturan profil',
+        description: 'Perbarui nama dan alamat email Anda.',
         href: editProfile(),
         icon: UserRound,
     },
     {
-        title: 'Security',
-        description: 'Change password, 2FA, and passkeys.',
+        title: 'Keamanan',
+        description: 'Ubah kata sandi, 2FA, dan passkey.',
         href: editSecurity(),
         icon: ShieldCheck,
     },
     {
-        title: 'Appearance',
-        description: 'Switch between light, dark, or system theme.',
+        title: 'Tampilan',
+        description: 'Pilih tema terang, gelap, atau sistem.',
         href: editAppearance(),
         icon: Palette,
     },
@@ -54,51 +56,19 @@ const quickLinks = [
 </script>
 
 <template>
-    <Head title="Dashboard" />
+    <Head title="Dasbor" />
 
-    <div class="space-y-6">
-        <!-- Page heading -->
-        <div class="flex flex-wrap items-center justify-between gap-4">
-            <div>
-                <h1
-                    class="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white"
-                >
-                    Dashboard
-                </h1>
-                <p
-                    v-if="user"
-                    class="mt-1 text-sm text-gray-600 dark:text-gray-400"
-                >
-                    Signed in as {{ user.name }}
-                </p>
-            </div>
+    <div>
+        <PageBreadcrumb page-title="Dasbor" :show-home="false" />
 
-            <Button as-child variant="outline">
-                <Link :href="editProfile()">Manage profile</Link>
-            </Button>
-        </div>
-
-        <!-- Asymmetric 12-col TailAdmin grid -->
-        <div class="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-12">
-            <!-- Account overview card -->
-            <section
-                class="rounded-2xl border border-gray-200 bg-white lg:col-span-8 dark:border-gray-800 dark:bg-white/[0.03]"
+        <div class="grid grid-cols-12 gap-4 md:gap-6">
+            <!-- Ringkasan akun -->
+            <ComponentCard
+                title="Ringkasan akun"
+                description="Informasi akun yang sedang aktif pada sesi ini."
+                class="col-span-12 xl:col-span-8"
             >
-                <div
-                    class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 px-6 py-5 dark:border-gray-800"
-                >
-                    <div>
-                        <h2
-                            class="text-base font-semibold text-gray-900 dark:text-white"
-                        >
-                            Account overview
-                        </h2>
-                        <p
-                            class="mt-1 text-sm text-gray-600 dark:text-gray-400"
-                        >
-                            Details for the currently authenticated session.
-                        </p>
-                    </div>
+                <template #actions>
                     <span
                         v-if="user"
                         :class="[
@@ -115,23 +85,22 @@ const quickLinks = [
                         />
                         <Clock v-else class="size-3.5" aria-hidden="true" />
                         <span>{{
-                            isEmailVerified ? 'Email verified' : 'Unverified'
+                            isEmailVerified
+                                ? 'Email terverifikasi'
+                                : 'Belum diverifikasi'
                         }}</span>
                     </span>
-                </div>
+                </template>
 
-                <dl
-                    v-if="user"
-                    class="grid grid-cols-1 gap-5 p-6 sm:grid-cols-2"
-                >
+                <dl v-if="user" class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div class="space-y-1">
                         <dt
                             class="text-xs font-medium text-gray-500 uppercase dark:text-gray-400"
                         >
-                            Name
+                            Nama
                         </dt>
                         <dd
-                            class="text-sm font-medium text-gray-900 dark:text-white"
+                            class="text-sm font-medium text-gray-800 dark:text-white/90"
                         >
                             {{ user.name }}
                         </dd>
@@ -141,31 +110,23 @@ const quickLinks = [
                         <dt
                             class="text-xs font-medium text-gray-500 uppercase dark:text-gray-400"
                         >
-                            Email address
+                            Alamat email
                         </dt>
                         <dd
-                            class="text-sm font-medium break-all text-gray-900 dark:text-white"
+                            class="text-sm font-medium break-all text-gray-800 dark:text-white/90"
                         >
                             {{ user.email }}
                         </dd>
                     </div>
                 </dl>
-            </section>
+            </ComponentCard>
 
-            <!-- Quick access card -->
-            <section
-                class="rounded-2xl border border-gray-200 bg-white lg:col-span-4 dark:border-gray-800 dark:bg-white/[0.03]"
+            <!-- Akses cepat -->
+            <ComponentCard
+                title="Akses cepat"
+                class="col-span-12 xl:col-span-4"
+                body-class="p-0 sm:p-0"
             >
-                <div
-                    class="border-b border-gray-100 px-6 py-5 dark:border-gray-800"
-                >
-                    <h2
-                        class="text-base font-semibold text-gray-900 dark:text-white"
-                    >
-                        Quick access
-                    </h2>
-                </div>
-
                 <ul class="divide-y divide-gray-100 dark:divide-gray-800">
                     <li v-for="item in quickLinks" :key="item.title">
                         <Link
@@ -179,12 +140,12 @@ const quickLinks = [
                             />
                             <div class="min-w-0 flex-1">
                                 <p
-                                    class="text-sm font-medium text-gray-900 dark:text-white"
+                                    class="text-sm font-medium text-gray-800 dark:text-white/90"
                                 >
                                     {{ item.title }}
                                 </p>
                                 <p
-                                    class="truncate text-xs text-gray-600 dark:text-gray-400"
+                                    class="truncate text-xs text-gray-500 dark:text-gray-400"
                                 >
                                     {{ item.description }}
                                 </p>
@@ -196,55 +157,44 @@ const quickLinks = [
                         </Link>
                     </li>
                 </ul>
-            </section>
-        </div>
+            </ComponentCard>
 
-        <!-- Honest empty workspace state -->
-        <section
-            class="rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/[0.03]"
-        >
-            <div
-                class="border-b border-gray-100 px-6 py-5 dark:border-gray-800"
-            >
-                <h2
-                    class="text-base font-semibold text-gray-900 dark:text-white"
-                >
-                    Workspace modules
-                </h2>
-            </div>
-
-            <div
-                class="flex flex-col items-center justify-center px-6 py-14 text-center"
+            <!-- Empty state modul -->
+            <ComponentCard
+                title="Modul Anzen Information System"
+                description="Status modul aplikasi pada ruang kerja ini."
+                class="col-span-12"
             >
                 <div
-                    class="mb-4 flex size-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-300"
+                    class="flex flex-col items-center justify-center px-4 py-10 text-center"
                 >
-                    <LayoutGrid class="size-6" aria-hidden="true" />
-                </div>
-                <h3 class="text-base font-medium text-gray-900 dark:text-white">
-                    No modules added yet
-                </h3>
-                <p
-                    class="mt-1.5 max-w-md text-sm text-gray-600 dark:text-gray-400"
-                >
-                    This starter workspace currently includes authentication and
-                    account settings. Add new routes and Vue pages under
-                    <code
-                        class="rounded bg-gray-100 px-1.5 py-0.5 text-xs text-gray-800 dark:bg-gray-800 dark:text-gray-200"
+                    <div
+                        class="mb-4 flex size-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-300"
                     >
-                        resources/js/pages
-                    </code>
-                    to populate this view with real data.
-                </p>
-                <div class="mt-6 flex flex-wrap justify-center gap-3">
-                    <Button as-child>
-                        <Link :href="editSecurity()">Review security</Link>
-                    </Button>
-                    <Button as-child variant="outline">
-                        <Link :href="editAppearance()">Adjust theme</Link>
-                    </Button>
+                        <LayoutGrid class="size-6" aria-hidden="true" />
+                    </div>
+                    <h3
+                        class="text-base font-medium text-gray-800 dark:text-white/90"
+                    >
+                        Belum ada modul operasional yang aktif
+                    </h3>
+                    <p
+                        class="mt-1.5 max-w-lg text-sm text-gray-500 dark:text-gray-400"
+                    >
+                        Saat ini tersedia autentikasi dan pengaturan akun. Modul
+                        IBPR, Temuan SHE/KY, Fire Equipment, dan KYT akan tampil
+                        di sini setelah skema dan route selesai dibangun.
+                    </p>
+                    <div class="mt-6 flex flex-wrap justify-center gap-3">
+                        <Button as-child>
+                            <Link :href="editSecurity()">Tinjau keamanan</Link>
+                        </Button>
+                        <Button as-child variant="outline">
+                            <Link :href="editAppearance()">Atur tampilan</Link>
+                        </Button>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </ComponentCard>
+        </div>
     </div>
 </template>

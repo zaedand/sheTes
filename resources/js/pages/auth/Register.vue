@@ -16,14 +16,14 @@ defineProps<{
 
 defineOptions({
     layout: {
-        title: 'Create an account',
-        description: 'Enter your details below to create your account',
+        title: 'Buat akun baru',
+        description: 'Isi data di bawah ini untuk membuat akun Anda.',
     },
 });
 </script>
 
 <template>
-    <Head title="Register" />
+    <Head title="Daftar" />
 
     <Form
         v-bind="store.form()"
@@ -34,7 +34,7 @@ defineOptions({
         <div class="grid gap-5">
             <div class="grid gap-2">
                 <Label for="name" class="text-gray-700 dark:text-gray-300">
-                    Name
+                    Nama lengkap
                 </Label>
                 <Input
                     id="name"
@@ -44,14 +44,14 @@ defineOptions({
                     :tabindex="1"
                     autocomplete="name"
                     name="name"
-                    placeholder="Your name"
+                    placeholder="Nama Anda"
                 />
                 <InputError :message="errors.name" />
             </div>
 
             <div class="grid gap-2">
                 <Label for="email" class="text-gray-700 dark:text-gray-300">
-                    Email address
+                    Alamat email
                 </Label>
                 <Input
                     id="email"
@@ -67,7 +67,7 @@ defineOptions({
 
             <div class="grid gap-2">
                 <Label for="password" class="text-gray-700 dark:text-gray-300">
-                    Password
+                    Kata sandi
                 </Label>
                 <PasswordInput
                     id="password"
@@ -75,7 +75,7 @@ defineOptions({
                     :tabindex="3"
                     autocomplete="new-password"
                     name="password"
-                    placeholder="Create a password"
+                    placeholder="Buat kata sandi"
                     :passwordrules="passwordRules"
                 />
                 <InputError :message="errors.password" />
@@ -86,7 +86,7 @@ defineOptions({
                     for="password_confirmation"
                     class="text-gray-700 dark:text-gray-300"
                 >
-                    Confirm password
+                    Konfirmasi kata sandi
                 </Label>
                 <PasswordInput
                     id="password_confirmation"
@@ -94,7 +94,7 @@ defineOptions({
                     :tabindex="4"
                     autocomplete="new-password"
                     name="password_confirmation"
-                    placeholder="Confirm your password"
+                    placeholder="Ulangi kata sandi"
                     :passwordrules="passwordRules"
                 />
                 <InputError :message="errors.password_confirmation" />
@@ -109,15 +109,15 @@ defineOptions({
                 data-test="register-user-button"
             >
                 <Spinner v-if="processing" />
-                Create account
+                Buat akun
             </Button>
         </div>
 
         <p
             class="text-center text-sm text-gray-600 sm:text-left dark:text-gray-400"
         >
-            Already have an account?
-            <TextLink :href="login()" :tabindex="6">Log in</TextLink>
+            Sudah punya akun?
+            <TextLink :href="login()" :tabindex="6">Masuk</TextLink>
         </p>
     </Form>
 </template>

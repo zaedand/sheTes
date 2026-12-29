@@ -7,9 +7,9 @@ import { logout } from '@/routes';
 
 defineOptions({
     layout: {
-        title: 'Email verification',
+        title: 'Verifikasi email',
         description:
-            'Please verify your email address by clicking on the link we just emailed to you.',
+            'Verifikasi alamat email Anda dengan mengklik tautan yang baru kami kirimkan ke email Anda.',
     },
 });
 
@@ -19,15 +19,15 @@ defineProps<{
 </script>
 
 <template>
-    <Head title="Email verification" />
+    <Head title="Verifikasi email" />
 
     <div
         v-if="status === 'verification-link-sent'"
         role="status"
         class="mb-5 rounded-lg border border-success-100 bg-success-50 px-4 py-3 text-sm font-medium text-success-700 dark:border-success-500/20 dark:bg-success-500/10 dark:text-success-500"
     >
-        A new verification link has been sent to the email address you provided
-        during registration.
+        Tautan verifikasi baru telah dikirim ke alamat email yang Anda
+        daftarkan.
     </div>
 
     <Form
@@ -38,12 +38,12 @@ defineProps<{
     >
         <Button size="lg" class="w-full" :disabled="processing">
             <Spinner v-if="processing" />
-            Resend verification email
+            Kirim ulang email verifikasi
         </Button>
 
         <div class="text-center sm:text-left">
             <TextLink :href="logout()" as="button" class="text-sm">
-                Log out
+                Keluar
             </TextLink>
         </div>
     </Form>

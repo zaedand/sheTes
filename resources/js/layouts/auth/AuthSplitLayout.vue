@@ -24,10 +24,7 @@ defineProps<{
                 :href="home()"
                 class="relative z-20 flex items-center text-lg font-medium"
             >
-                <AppLogoIcon
-                    class="mr-2 size-8 invert"
-                    aria-hidden="true"
-                />
+                <AppLogoIcon class="mr-2 size-8 invert" aria-hidden="true" />
                 {{ name }}
             </Link>
         </div>
