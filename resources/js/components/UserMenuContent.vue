@@ -28,7 +28,7 @@ defineProps<Props>();
 <template>
     <DropdownMenuLabel class="px-2 py-2 font-normal">
         <div class="flex items-center gap-3 text-left text-sm">
-            <UserInfo :user="user" :show-email="true" />
+            <UserInfo :user="user" :show-email="true" :show-role="true" />
         </div>
     </DropdownMenuLabel>
     <DropdownMenuSeparator class="my-1.5 bg-gray-100 dark:bg-gray-800" />

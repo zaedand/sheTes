@@ -82,7 +82,7 @@ const toggleTheme = () => {
                 </div>
             </div>
 
-            <!-- Kolom kanan: Panel brand TailAdmin -->
+            <!-- Panel brand -->
             <div
                 class="relative hidden min-h-svh w-full items-center justify-center bg-brand-950 p-12 lg:flex lg:w-1/2 dark:border-l dark:border-gray-800 dark:bg-white/5"
             >

@@ -60,7 +60,7 @@
     --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* TailAdmin Vue visual tokens (palette, shadows, typography helpers) */
+/* Design tokens (palette, shadows, typography helpers) */
 @theme {
     --font-outfit: 'Outfit', ui-sans-serif, system-ui, sans-serif;
 
@@ -258,4 +258,35 @@
             transition-duration: 0.01ms !important;
         }
     }
+}
+
+.apexcharts-canvas,
+.apexcharts-canvas * {
+    direction: ltr !important;
+    font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif !important;
+}
+
+.apexcharts-legend-text {
+    @apply text-gray-700! dark:text-gray-300!;
+}
+
+.apexcharts-text {
+    @apply !fill-gray-600 dark:!fill-gray-400;
+}
+
+.apexcharts-gridline {
+    @apply !stroke-gray-100 dark:!stroke-gray-800;
+}
+
+.apexcharts-tooltip.apexcharts-theme-light,
+.apexcharts-tooltip {
+    @apply rounded-lg! border! border-gray-200! bg-white! text-gray-800! shadow-theme-sm! dark:border-gray-700! dark:bg-gray-900! dark:text-gray-100!;
+}
+
+.apexcharts-tooltip-title {
+    @apply border-b! border-gray-100! bg-gray-50! text-xs! font-semibold! text-gray-800! dark:border-gray-800! dark:bg-gray-800/80! dark:text-gray-100!;
+}
+
+.apexcharts-tooltip-text {
+    @apply text-xs! text-gray-700! dark:text-gray-200!;
 }

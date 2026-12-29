@@ -2,15 +2,18 @@
 import { computed } from 'vue';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useInitials } from '@/composables/useInitials';
+import { getRoleLabel } from '@/lib/roles';
 import type { User } from '@/types';
 
 type Props = {
     user: User;
     showEmail?: boolean;
+    showRole?: boolean;
 };
 
 const props = withDefaults(defineProps<Props>(), {
     showEmail: false,
+    showRole: false,
 });
 
 const { getInitials } = useInitials();
@@ -43,6 +46,12 @@ const showAvatar = computed(() =>
             class="mt-0.5 truncate text-xs text-gray-500 dark:text-gray-400"
         >
             {{ user.email }}
+        </span>
+        <span
+            v-if="showRole && user.role?.name"
+            class="mt-1 inline-flex w-fit items-center rounded-md bg-brand-50 px-2 py-0.5 text-[11px] font-medium text-brand-700 dark:bg-brand-500/15 dark:text-brand-300"
+        >
+            {{ getRoleLabel(user.role.name, { short: true }) }}
         </span>
     </div>
 </template>

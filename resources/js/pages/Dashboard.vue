@@ -1,22 +1,34 @@
 <script setup lang="ts">
 import { Head, Link, usePage } from '@inertiajs/vue3';
 import {
+    AlertTriangle,
     CheckCircle2,
     ChevronRight,
     Clock,
-    LayoutGrid,
+    FileText,
+    Flame,
+    GraduationCap,
     Palette,
     ShieldCheck,
     UserRound,
+    Users,
 } from '@lucide/vue';
+import type { Component } from 'vue';
 import { computed } from 'vue';
 import ComponentCard from '@/components/common/ComponentCard.vue';
 import PageBreadcrumb from '@/components/common/PageBreadcrumb.vue';
-import { Button } from '@/components/ui/button';
+import FindingsTrendChart from '@/components/dashboard/FindingsTrendChart.vue';
+import FireEquipmentChart from '@/components/dashboard/FireEquipmentChart.vue';
+import IbprRiskChart from '@/components/dashboard/IbprRiskChart.vue';
+import KytParticipationChart from '@/components/dashboard/KytParticipationChart.vue';
+import StatCard from '@/components/dashboard/StatCard.vue';
+import { DASHBOARD_DUMMY_STATS } from '@/data/dashboardDummy';
+import { getRoleLabel } from '@/lib/roles';
 import { dashboard } from '@/routes';
 import { edit as editAppearance } from '@/routes/appearance';
 import { edit as editProfile } from '@/routes/profile';
 import { edit as editSecurity } from '@/routes/security';
+import { index as usersIndex } from '@/routes/users';
 
 defineOptions({
     layout: {
@@ -31,38 +43,122 @@ defineOptions({
 
 const page = usePage();
 const user = computed(() => page.props.auth.user);
+const can = computed(() => page.props.auth.can);
 const isEmailVerified = computed(() => Boolean(user.value?.email_verified_at));
 
-const quickLinks = [
-    {
-        title: 'Pengaturan profil',
-        description: 'Perbarui nama dan alamat email Anda.',
-        href: editProfile(),
-        icon: UserRound,
-    },
-    {
-        title: 'Keamanan',
-        description: 'Ubah kata sandi, 2FA, dan passkey.',
-        href: editSecurity(),
-        icon: ShieldCheck,
-    },
-    {
-        title: 'Tampilan',
-        description: 'Pilih tema terang, gelap, atau sistem.',
-        href: editAppearance(),
-        icon: Palette,
-    },
-];
+const statIconMap: Record<string, Component> = {
+    ibpr: FileText,
+    finding: AlertTriangle,
+    kyt: GraduationCap,
+    fire: Flame,
+};
+
+const visibleStats = computed(() =>
+    DASHBOARD_DUMMY_STATS.filter((stat) => {
+        if (stat.module === 'kyt') {
+            return Boolean(can.value?.viewKyt);
+        }
+        if (stat.module === 'fire') {
+            return Boolean(can.value?.viewFire);
+        }
+        return true;
+    }),
+);
+
+const statGridClass = computed(() =>
+    visibleStats.value.length >= 4
+        ? 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-4'
+        : 'grid-cols-1 sm:grid-cols-2',
+);
+
+const quickLinks = computed(() => {
+    const items = [];
+
+    if (can.value?.manageUsers) {
+        items.push({
+            title: 'Manajemen Pengguna',
+            description: 'Tambah, ubah, dan kelola akun pengguna.',
+            href: usersIndex(),
+            icon: Users,
+        });
+    }
+
+    items.push(
+        {
+            title: 'Pengaturan profil',
+            description: 'Perbarui nama dan alamat email Anda.',
+            href: editProfile(),
+            icon: UserRound,
+        },
+        {
+            title: 'Keamanan',
+            description: 'Ubah kata sandi, 2FA, dan passkey.',
+            href: editSecurity(),
+            icon: ShieldCheck,
+        },
+        {
+            title: 'Tampilan',
+            description: 'Pilih tema terang, gelap, atau sistem.',
+            href: editAppearance(),
+            icon: Palette,
+        },
+    );
+
+    return items;
+});
 </script>
 
 <template>
     <Head title="Dasbor" />
 
-    <div>
-        <PageBreadcrumb page-title="Dasbor" :show-home="false" />
+    <div class="space-y-4 md:space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <PageBreadcrumb
+                page-title="Dasbor"
+                :show-home="false"
+                class="mb-0"
+            />
+            <span
+                class="inline-flex items-center rounded-md border border-warning-100 bg-warning-50 px-3 py-1.5 text-xs font-medium text-warning-700 dark:border-warning-500/20 dark:bg-warning-500/10 dark:text-warning-500"
+            >
+                Angka &amp; grafik menggunakan data simulasi
+            </span>
+        </div>
 
+        <!-- Ringkasan metrik -->
+        <div :class="['grid gap-4 md:gap-6', statGridClass]">
+            <StatCard
+                v-for="stat in visibleStats"
+                :key="stat.id"
+                :label="stat.label"
+                :value="stat.value"
+                :caption="stat.caption"
+                :tone="stat.tone"
+                :icon="statIconMap[stat.module ?? 'ibpr']"
+            />
+        </div>
+
+        <!-- Grafik utama -->
         <div class="grid grid-cols-12 gap-4 md:gap-6">
-            <!-- Ringkasan akun -->
+            <div class="col-span-12 xl:col-span-7">
+                <FindingsTrendChart />
+            </div>
+
+            <div class="col-span-12 xl:col-span-5">
+                <IbprRiskChart />
+            </div>
+
+            <div v-if="can?.viewKyt" class="col-span-12 xl:col-span-8">
+                <KytParticipationChart />
+            </div>
+
+            <div v-if="can?.viewFire" class="col-span-12 xl:col-span-4">
+                <FireEquipmentChart />
+            </div>
+        </div>
+
+        <!-- Ringkasan akun & akses cepat -->
+        <div class="grid grid-cols-12 gap-4 md:gap-6">
             <ComponentCard
                 title="Ringkasan akun"
                 description="Informasi akun yang sedang aktif pada sesi ini."
@@ -118,10 +214,37 @@ const quickLinks = [
                             {{ user.email }}
                         </dd>
                     </div>
+
+                    <div class="space-y-1">
+                        <dt
+                            class="text-xs font-medium text-gray-500 uppercase dark:text-gray-400"
+                        >
+                            Peran
+                        </dt>
+                        <dd>
+                            <span
+                                class="inline-flex items-center rounded-md bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700 dark:bg-brand-500/15 dark:text-brand-300"
+                            >
+                                {{ getRoleLabel(user.role?.name) }}
+                            </span>
+                        </dd>
+                    </div>
+
+                    <div class="space-y-1">
+                        <dt
+                            class="text-xs font-medium text-gray-500 uppercase dark:text-gray-400"
+                        >
+                            Divisi
+                        </dt>
+                        <dd
+                            class="text-sm font-medium text-gray-800 dark:text-white/90"
+                        >
+                            {{ user.division?.name ?? 'Semua divisi' }}
+                        </dd>
+                    </div>
                 </dl>
             </ComponentCard>
 
-            <!-- Akses cepat -->
             <ComponentCard
                 title="Akses cepat"
                 class="col-span-12 xl:col-span-4"
@@ -157,43 +280,6 @@ const quickLinks = [
                         </Link>
                     </li>
                 </ul>
-            </ComponentCard>
-
-            <!-- Empty state modul -->
-            <ComponentCard
-                title="Modul Anzen Information System"
-                description="Status modul aplikasi pada ruang kerja ini."
-                class="col-span-12"
-            >
-                <div
-                    class="flex flex-col items-center justify-center px-4 py-10 text-center"
-                >
-                    <div
-                        class="mb-4 flex size-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-300"
-                    >
-                        <LayoutGrid class="size-6" aria-hidden="true" />
-                    </div>
-                    <h3
-                        class="text-base font-medium text-gray-800 dark:text-white/90"
-                    >
-                        Belum ada modul operasional yang aktif
-                    </h3>
-                    <p
-                        class="mt-1.5 max-w-lg text-sm text-gray-500 dark:text-gray-400"
-                    >
-                        Saat ini tersedia autentikasi dan pengaturan akun. Modul
-                        IBPR, Temuan SHE/KY, Fire Equipment, dan KYT akan tampil
-                        di sini setelah skema dan route selesai dibangun.
-                    </p>
-                    <div class="mt-6 flex flex-wrap justify-center gap-3">
-                        <Button as-child>
-                            <Link :href="editSecurity()">Tinjau keamanan</Link>
-                        </Button>
-                        <Button as-child variant="outline">
-                            <Link :href="editAppearance()">Atur tampilan</Link>
-                        </Button>
-                    </div>
-                </div>
             </ComponentCard>
         </div>
     </div>

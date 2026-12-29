@@ -41,7 +41,7 @@ const resources = [
     <div
         class="flex min-h-svh flex-col bg-gray-50 text-gray-800 dark:bg-gray-950 dark:text-white/90"
     >
-        <!-- Header bergaya TailAdmin -->
+        <!-- Header -->
         <header
             class="sticky top-0 z-30 border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900"
         >
@@ -154,7 +154,7 @@ const resources = [
                     </div>
                 </div>
 
-                <!-- Panel brand kanan bergaya TailAdmin -->
+                <!-- Panel brand kanan -->
                 <div
                     class="flex flex-col items-center justify-center bg-brand-950 p-10 text-center lg:col-span-5 dark:border-t dark:border-gray-800 dark:bg-gray-900 lg:dark:border-t-0 lg:dark:border-l"
                 >
