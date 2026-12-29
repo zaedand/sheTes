@@ -2,9 +2,11 @@
 
 namespace Database\Seeders;
 
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,11 +17,23 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            RoleSeeder::class,
+            DivisionSeeder::class,
         ]);
+
+        $superAdminRoleId = Role::where('name', 'super_admin')->value('id');
+
+        User::updateOrCreate(
+            ['email' => 'superadmin@example.com'],
+            [
+                'username' => 'super_admin',
+                'name' => 'Super Admin',
+                'password' => Hash::make('password'),
+                'role_id' => $superAdminRoleId,
+                'is_active' => true,
+                'email_verified_at' => null,
+            ],
+        );
     }
 }

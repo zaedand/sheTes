@@ -161,7 +161,7 @@ return [
     */
 
     'features' => [
-        Features::registration(),
+        // Public registration is disabled; accounts are created by Super Admin via User Management.
         Features::resetPasswords(),
         Features::twoFactorAuthentication([
             'confirm' => true,

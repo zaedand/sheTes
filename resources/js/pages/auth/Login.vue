@@ -9,7 +9,6 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { register } from '@/routes';
 import { store } from '@/routes/login';
 import { request } from '@/routes/password';
 
@@ -119,10 +118,9 @@ defineProps<{
         </div>
 
         <p
-            class="text-center text-sm text-gray-600 sm:text-left dark:text-gray-400"
+            class="text-center text-sm text-gray-500 sm:text-left dark:text-gray-400"
         >
-            Belum punya akun?
-            <TextLink :href="register()" :tabindex="6">Daftar</TextLink>
+            Belum punya akun? Hubungi Super Admin untuk pembuatan akun baru.
         </p>
     </Form>
 </template>

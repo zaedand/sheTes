@@ -6,7 +6,7 @@ import AppLogo from '@/components/AppLogo.vue';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import { Button } from '@/components/ui/button';
 import { useAppearance } from '@/composables/useAppearance';
-import { dashboard, home, login, register } from '@/routes';
+import { dashboard, home, login } from '@/routes';
 
 const page = usePage();
 const appName = computed(() => page.props.name || 'Anzen Information System');
@@ -77,14 +77,9 @@ const resources = [
                     <Button v-if="user" as-child>
                         <Link :href="dashboard()">Buka dasbor</Link>
                     </Button>
-                    <template v-else>
-                        <Button as-child variant="outline">
-                            <Link :href="login()">Masuk</Link>
-                        </Button>
-                        <Button as-child>
-                            <Link :href="register()">Daftar</Link>
-                        </Button>
-                    </template>
+                    <Button v-else as-child>
+                        <Link :href="login()">Masuk</Link>
+                    </Button>
                 </nav>
             </div>
         </header>
@@ -116,14 +111,9 @@ const resources = [
                         <Button v-if="user" as-child size="lg">
                             <Link :href="dashboard()">Buka dasbor</Link>
                         </Button>
-                        <template v-else>
-                            <Button as-child size="lg">
-                                <Link :href="login()">Masuk ke akun</Link>
-                            </Button>
-                            <Button as-child variant="outline" size="lg">
-                                <Link :href="register()">Buat akun</Link>
-                            </Button>
-                        </template>
+                        <Button v-else as-child size="lg">
+                            <Link :href="login()">Masuk ke akun</Link>
+                        </Button>
                     </div>
 
                     <div

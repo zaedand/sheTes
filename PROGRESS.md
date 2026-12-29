@@ -1,0 +1,83 @@
+# PROGRESS.md: Anzen Information System
+
+Read `AGENTS.md` first. Update this file at the end of every session.
+
+## How to work
+
+- One small task per session. Do not mix layers (DB, backend, frontend) in one session.
+- Plan first (list the files to create), wait for approval, then code.
+- Commit after every working step.
+- If a task touches an open decision (AGENTS.md section 12) or a schema gap (section 6.6), stop and ask.
+
+## Next step
+
+> Phase 1, step 1.3: Policies/Gates for the 6 roles + role x ability test matrix.
+
+## Decisions made (append only)
+
+- PIC = division, not a person.
+- One user = one role (`users.role_id`).
+- IBPR uses 4M+1E only. Temuan uses STOP 6 + 2S + Environment only.
+- Soft delete only.
+- Database name: `db_she_fuji_sc2` (MySQL). Test database: `db_she_fuji_sc2_testing` (MySQL).
+- UI base style & format: TailAdmin Vue (`Outfit`, blue `#465fff`), Indonesian UI text.
+- 6 roles: `super_admin`, `foreman`, `supervisor`, `she`, `manager`, `plant_head`.
+- `division_approvers` unique constraint is `(division_id, approver_role, user_id)` so PPIC (`Jupron/Wahyu`) and D55L (`Taslimah/Rita`) both remain active; UI displays `Name1/Name2`, first verifier locks the stage and shows who verified.
+- Manager verifier = **Sesar Tri** only (all divisions). Other managers (`Hanang`, `Ria R`) are view-only at the manager stage.
+- Plant Head verifier = **Imam S** (all divisions).
+- Seeded accounts use temporary `@example.com` emails with `email_verified_at = null`.
+- `users` retains Laravel starter kit columns `name` and `password` alongside Anzen columns.
+- Sanctum token expiration defaults to 1440 minutes (`SANCTUM_TOKEN_EXPIRATION_MINUTES`).
+- Public registration is disabled (web Fortify + API `/api/v1/register`); accounts are created by `super_admin` via Master Data Pengguna.
+
+## Checklist
+
+### Phase 1: Foundation (RBAC)
+- [x] 1.1 Migrations, models (`$fillable`, `SoftDeletes`), seeders: `roles`, `users`, `divisions`, `division_lines`, `division_approvers` (DB: `db_she_fuji_sc2`, 6 roles, 16 divisions, 20 users, 50 approvers)
+- [x] 1.2 Auth: login (`is_active` check, `last_login_at`), rate limiting (`api-login` per `email|ip`), Sanctum token expiry (`1440m`), public registration disabled, feature tests
+- [ ] 1.3 Policies/Gates for the 6 roles + tests
+- [ ] 1.4 Manajemen Pengguna (Super Admin only): backend Service + Form Requests
+- [ ] 1.5 Manajemen Pengguna: Vue pages (list, form, delete confirm modal with ~3 s delay, toast)
+- [ ] 1.6 Layout: navbar per role, logo links to Dashboard, notification button (empty)
+
+### Phase 2: Dashboard (dummy data)
+- [ ] 2.1 Page layout, blue TailAdmin theme, stat cards
+- [ ] 2.2 Charts with hover tooltips, dummy data
+- [ ] 2.3 Responsive check on phone width
+
+### Phase 3: IBPR  (BLOCKED until verification decision is made)
+- [ ] 3.1 Seeders: `risk_scale_items`, `risk_levels`
+- [ ] 3.2 Migrations + models for IBPR (schema v5)
+- [ ] 3.3 Risk scoring Service (point = S + P + F, level I-IV) + tests
+- [ ] 3.4 CRUD backend
+- [ ] 3.5 Verification chain Service + tests (incl. shared SPV lock & Plant Head stage)
+- [ ] 3.6 Vue pages
+
+### Phase 4: Temuan  (BLOCKED, same reason)
+- [ ] 4.1 Seeder: `patrol_categories`
+- [ ] 4.2 Migrations + models
+- [ ] 4.3 CRUD backend + photo upload (before/after, private disk)
+- [ ] 4.4 Verification chain (incl. shared SPV lock & Plant Head stage)
+- [ ] 4.5 Vue pages
+
+### Phase 5: Fire Equipment
+- [ ] 5.1 Migrations + models (incl. floor plan tables)
+- [ ] 5.2 CRUD APAR / Hydrant Box / Hydrant Pump / Alarm System
+- [ ] 5.3 Floor plan view (`pos_x`, `pos_y` as percent)
+
+### Phase 6: KYT
+- [ ] 6.1 Upload + import (needs Google Form sample)
+- [ ] 6.2 Dedupe by NIK (`is_latest`)
+- [ ] 6.3 Vue pages
+
+### Later
+- [ ] Klinik
+- [ ] APD
+
+## Session log
+
+| Date | Done | Next |
+|---|---|---|
+| 2026-12-29 | Restyled Vue views to TailAdmin Vue format (blue `#465fff`, Outfit, Indonesian UI, `ComponentCard`, `PageBreadcrumb`, `ConfirmModal`, `NotificationDropdown`) | Phase 1, step 1.1 |
+| 2026-12-29 | Phase 1.1 complete: DB renamed to `db_she_fuji_sc2`, `ApproverRole` enum, 5 migrations, 4 new models + `User` updated, `RoleSeeder` (6 roles), `DivisionSeeder` (16 divisions, shared SPVs `Jupron/Wahyu` & `Taslimah/Rita`, manager `Sesar Tri`, plant_head `Imam S`), `migrate:fresh --seed` verified, `AGENTS.md` & `PROGRESS.md` updated | Phase 1, step 1.2 |
+| 2026-12-29 | Phase 1.2 complete: `config/sanctum.php` (1440m expiry), `AuthService`, `ApiLoginRequest`, `UserResource`, `api-login` rate limiter, `is_active` & `last_login_at` checks, public registration disabled (web + API), MySQL test DB `db_she_fuji_sc2_testing`, `ApiAuthenticationTest` | Phase 1, step 1.3 |
