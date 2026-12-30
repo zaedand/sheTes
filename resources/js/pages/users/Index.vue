@@ -76,6 +76,13 @@ const restoringId = ref<number | null>(null);
 const getRoleLabel = (name?: string | null) =>
     formatRoleLabel(name, { short: true });
 
+const getPaginationLabel = (label: string, index: number) => {
+    if (index === 0) return 'Sebelumnya';
+    if (index === props.users.links.length - 1) return 'Berikutnya';
+
+    return label;
+};
+
 const hasActiveFilters = computed(() =>
     Boolean(
         search.value.trim() ||
@@ -507,21 +514,13 @@ const handleRestore = (user: User) => {
                                     : 'border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800',
                             ]"
                         >
-                            {{
-                                link.label
-                                    .replace('&laquo; Previous', 'Sebelumnya')
-                                    .replace('Next &raquo;', 'Berikutnya')
-                            }}
+                            {{ getPaginationLabel(link.label, idx) }}
                         </Link>
                         <span
                             v-else
                             class="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg px-3 text-xs text-gray-400 dark:text-gray-600"
                         >
-                            {{
-                                link.label
-                                    .replace('&laquo; Previous', 'Sebelumnya')
-                                    .replace('Next &raquo;', 'Berikutnya')
-                            }}
+                            {{ getPaginationLabel(link.label, idx) }}
                         </span>
                     </template>
                 </nav>
