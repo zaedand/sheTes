@@ -52,20 +52,24 @@ class UserController extends Controller
     {
         $this->userService->create($request->validated());
 
-        return back()->with('toast', [
+        Inertia::flash('toast', [
             'type' => 'success',
             'message' => 'Pengguna berhasil ditambahkan.',
         ]);
+
+        return back();
     }
 
     public function update(UpdateUserRequest $request, User $user): RedirectResponse
     {
         $this->userService->update($user, $request->validated());
 
-        return back()->with('toast', [
+        Inertia::flash('toast', [
             'type' => 'success',
             'message' => 'Pengguna berhasil diperbarui.',
         ]);
+
+        return back();
     }
 
     public function destroy(User $user): RedirectResponse
@@ -74,10 +78,12 @@ class UserController extends Controller
 
         $this->userService->delete($user);
 
-        return back()->with('toast', [
+        Inertia::flash('toast', [
             'type' => 'success',
             'message' => 'Pengguna berhasil dihapus.',
         ]);
+
+        return back();
     }
 
     public function restore(int $userId): RedirectResponse
@@ -88,9 +94,11 @@ class UserController extends Controller
 
         $this->userService->restore($user);
 
-        return back()->with('toast', [
+        Inertia::flash('toast', [
             'type' => 'success',
             'message' => 'Pengguna berhasil dipulihkan.',
         ]);
+
+        return back();
     }
 }

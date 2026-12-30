@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { Form, Head } from '@inertiajs/vue3';
+import { AlertCircle } from '@lucide/vue';
+import { toast } from 'vue-sonner';
 import InputError from '@/components/InputError.vue';
 import PasskeyVerify from '@/components/PasskeyVerify.vue';
 import PasswordInput from '@/components/PasswordInput.vue';
@@ -23,6 +25,16 @@ defineProps<{
     status?: string;
     canResetPassword: boolean;
 }>();
+
+const handleLoginError = (errors: Record<string, string>) => {
+    const firstMessage =
+        errors.email ||
+        errors.password ||
+        Object.values(errors)[0] ||
+        'Gagal masuk. Periksa kembali email dan kata sandi Anda.';
+
+    toast.error(firstMessage);
+};
 </script>
 
 <template>
@@ -45,9 +57,19 @@ defineProps<{
     <Form
         v-bind="store.form()"
         :reset-on-success="['password']"
+        @error="handleLoginError"
         v-slot="{ errors, processing }"
         class="flex flex-col gap-5"
     >
+        <div
+            v-if="errors.email || errors.password"
+            role="alert"
+            class="border-error-200 dark:text-error-400 flex items-start gap-2.5 rounded-lg border bg-error-50 px-4 py-3 text-sm text-error-700 dark:border-error-500/30 dark:bg-error-500/10"
+        >
+            <AlertCircle class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            <span>{{ errors.email || errors.password }}</span>
+        </div>
+
         <div class="grid gap-5">
             <div class="grid gap-2">
                 <Label for="email" class="text-gray-700 dark:text-gray-300">

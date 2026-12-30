@@ -5,6 +5,7 @@ import { computed } from 'vue';
 import AppLogo from '@/components/AppLogo.vue';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import { Button } from '@/components/ui/button';
+import { Toaster } from '@/components/ui/sonner';
 import { useAppearance } from '@/composables/useAppearance';
 import { dashboard, home, login } from '@/routes';
 
@@ -196,5 +197,7 @@ const resources = [
                 </a>
             </div>
         </footer>
+
+        <Toaster position="top-right" rich-colors />
     </div>
 </template>

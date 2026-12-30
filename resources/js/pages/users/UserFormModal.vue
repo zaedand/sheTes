@@ -77,6 +77,24 @@ watch(
     },
 );
 
+const handlePhoneInput = (event: Event) => {
+    const target = event.target as HTMLInputElement;
+    const raw = target.value;
+    const sanitized = raw.replace(/[^0-9+\-() ]+/g, '');
+
+    if (raw !== sanitized) {
+        target.value = sanitized;
+        form.phone = sanitized;
+        form.setError(
+            'phone',
+            'Nomor telepon hanya boleh berisi angka dan simbol +, -, (, ).',
+        );
+    } else {
+        form.phone = sanitized;
+        form.clearErrors('phone');
+    }
+};
+
 const handleSubmit = () => {
     const payload = {
         ...form.data(),
@@ -91,12 +109,12 @@ const handleSubmit = () => {
             preserveScroll: true,
             onSuccess: () => {
                 emit('update:open', false);
-                toast.success('Pengguna berhasil diperbarui.');
             },
-            onError: () => {
-                toast.error(
-                    'Gagal memperbarui pengguna. Periksa kembali isian formulir.',
-                );
+            onError: (errors) => {
+                const firstError =
+                    Object.values(errors)[0] ||
+                    'Gagal memperbarui pengguna. Periksa kembali isian formulir.';
+                toast.error(firstError);
             },
         });
     } else {
@@ -104,12 +122,12 @@ const handleSubmit = () => {
             preserveScroll: true,
             onSuccess: () => {
                 emit('update:open', false);
-                toast.success('Pengguna berhasil ditambahkan.');
             },
-            onError: () => {
-                toast.error(
-                    'Gagal menambahkan pengguna. Periksa kembali isian formulir.',
-                );
+            onError: (errors) => {
+                const firstError =
+                    Object.values(errors)[0] ||
+                    'Gagal menambahkan pengguna. Periksa kembali isian formulir.';
+                toast.error(firstError);
             },
         });
     }
@@ -201,9 +219,13 @@ const handleOpenChange = (value: boolean) => {
                         </Label>
                         <Input
                             id="user-phone"
-                            v-model="form.phone"
-                            type="text"
+                            :model-value="form.phone"
+                            type="tel"
+                            inputmode="tel"
+                            maxlength="20"
+                            pattern="[0-9+\-() ]*"
                             placeholder="08xxxxxxxxxx"
+                            @input="handlePhoneInput"
                         />
                         <InputError :message="form.errors.phone" />
                     </div>

@@ -3,6 +3,7 @@ import { Link, usePage } from '@inertiajs/vue3';
 import { ChevronLeft, Moon, Sun } from '@lucide/vue';
 import { computed } from 'vue';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
+import { Toaster } from '@/components/ui/sonner';
 import { useAppearance } from '@/composables/useAppearance';
 import { home } from '@/routes';
 
@@ -127,5 +128,7 @@ const toggleTheme = () => {
                 <Moon v-else class="size-5" aria-hidden="true" />
             </button>
         </div>
+
+        <Toaster position="top-right" rich-colors />
     </div>
 </template>

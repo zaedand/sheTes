@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Users;
 
 use App\Models\User;
+use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\Password;
 
@@ -25,7 +26,21 @@ class StoreUserRequest extends FormRequest
             'password' => ['required', 'confirmed', Password::defaults()],
             'role_id' => ['required', 'integer', 'exists:roles,id'],
             'division_id' => ['nullable', 'integer', 'exists:divisions,id'],
-            'phone' => ['nullable', 'string', 'max:30'],
+            'phone' => [
+                'nullable',
+                'string',
+                'max:20',
+                'regex:/^[0-9+\-() ]+$/',
+                function (string $attribute, mixed $value, Closure $fail): void {
+                    if ($value === null || $value === '') {
+                        return;
+                    }
+                    $digits = preg_replace('/\D+/', '', (string) $value);
+                    if (strlen((string) $digits) < 7) {
+                        $fail('Nomor telepon minimal harus berisi 7 digit angka.');
+                    }
+                },
+            ],
             'is_active' => ['sometimes', 'boolean'],
         ];
     }
@@ -47,6 +62,8 @@ class StoreUserRequest extends FormRequest
             'role_id.required' => 'Peran wajib dipilih.',
             'role_id.exists' => 'Peran tidak valid.',
             'division_id.exists' => 'Divisi tidak valid.',
+            'phone.regex' => 'Nomor telepon hanya boleh berisi angka dan simbol +, -, (, ).',
+            'phone.max' => 'Nomor telepon maksimal 20 karakter.',
         ];
     }
 }

@@ -20,18 +20,29 @@ class AuthService
      */
     public function login(string $email, string $password, string $deviceName = 'api'): array
     {
-        $user = User::with(['role', 'division'])
-            ->where('email', mb_strtolower($email))
+        $user = User::withTrashed()
+            ->with(['role', 'division'])
+            ->where('email', mb_strtolower(trim($email)))
             ->first();
 
-        if (! $user || ! Hash::check($password, $user->password)) {
+        if (! $user) {
             throw ValidationException::withMessages([
-                'email' => ['Email atau kata sandi salah.'],
+                'email' => ['Email tidak terdaftar. Periksa kembali alamat email Anda.'],
             ]);
         }
 
+        if ($user->trashed()) {
+            throw new AuthorizationException('Akun Anda telah dihapus. Silakan hubungi Super Admin.');
+        }
+
         if (! $user->is_active) {
-            throw new AuthorizationException('Akun Anda tidak aktif. Hubungi Super Admin.');
+            throw new AuthorizationException('Akun Anda sedang dinonaktifkan. Silakan hubungi Super Admin.');
+        }
+
+        if (! Hash::check($password, $user->password)) {
+            throw ValidationException::withMessages([
+                'email' => ['Kata sandi yang Anda masukkan salah.'],
+            ]);
         }
 
         if ($user->hasEnabledTwoFactorAuthentication()) {

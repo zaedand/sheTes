@@ -20,6 +20,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RoleSeeder::class,
             DivisionSeeder::class,
+            RiskMasterSeeder::class,
+            PatrolCategorySeeder::class,
         ]);
 
         $superAdminRoleId = Role::where('name', 'super_admin')->value('id');
