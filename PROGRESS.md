@@ -12,7 +12,7 @@ Read `AGENTS.md` first. Update this file at the end of every session.
 
 ## Next step
 
-> Phase 3, step 3.2: v5 IBPR migrations & models (per-row photos, daily/row verification & print signatures, rejection with mandatory note, multi-select 4M+1E hazards).
+> Phase 3, step 3.4: IBPR CRUD backend (Form Requests, `IbprReportService`, photo upload on private disk, multi-select 4M+1E incl. `method`, thin web/API controllers, feature tests).
 
 ## Decisions made (append only)
 
@@ -56,8 +56,8 @@ Read `AGENTS.md` first. Update this file at the end of every session.
 ### Phase 3: IBPR
 
 - [x] 3.1 Seeders & models: `risk_scale_items`, `risk_levels`
-- [ ] 3.2 Migrations + models for IBPR (schema v5, per-row photos, daily/row report & PH/Mgr/SHE/SPV verification)
-- [ ] 3.3 Risk scoring Service (point = S + P + F, level I-IV) + tests
+- [x] 3.2 Migrations + models for IBPR (schema v5, per-row photos, daily/row report & PH/Mgr/SHE/SPV verification)
+- [x] 3.3 Risk scoring Service (point = S + P + F, level I-IV) + tests
 - [ ] 3.4 CRUD backend (4M+1E incl. `method`, multi-select hazard potentials)
 - [ ] 3.5 Verification chain Service + tests (shared SPV lock, rejection stops with mandatory note, PH/Mgr/SHE/SPV)
 - [ ] 3.6 Vue pages + printable report (by day / per day / per row with signatures)
@@ -100,3 +100,5 @@ Read `AGENTS.md` first. Update this file at the end of every session.
 | 2026-12-29 | Phase 1.6 complete: shared `resources/js/lib/roles.ts`, removed starter-kit footer links from `AppSidebar.vue` & added active role footer, showed role badge in `UserInfo.vue`/`UserMenuContent.vue`, added role/division & conditional `Manajemen Pengguna` quick link to `Dashboard.vue`.                                                                                                                              | Phase 2, step 2.1         |
 | 2026-12-29 | Phase 2.1 & 2.2 complete: installed `apexcharts` & `vue3-apexcharts`, added `dashboardDummy.ts`, `StatCard`, `FindingsTrendChart`, `IbprRiskChart`, `KytParticipationChart`, `FireEquipmentChart`, updated `Dashboard.vue` & `app.css`.                                                                                                                                                                                  | Phase 1.7 + Phase 3.1/4.1 |
 | 2026-12-30 | Phase 1.7, 3.1 & 4.1 complete: updated `AGENTS.md`/`PROGRESS.md` with exception-handling rule & decisions, fixed phone validation (no letters), added global Indonesian exception handling + `<Toaster />` on all layouts + login error notifications (wrong email/password, inactive, deleted, 429), added `risk_levels`, `risk_scale_items`, and `patrol_categories` (STOP 6: A-F, 2S, ENV) migrations/models/seeders. | Phase 3, step 3.2         |
+| 2026-12-30 | Phase 3.2 complete: added `ControlType`, `VerificationStage`, `VerificationStatus`, `IbprReportStatus`, `PhotoPhase` enums; v5 migrations & models for `ibpr_reports` (multi-select 4M+1E `hazard_factors`, `report_date`, `repair_pic_division_id`, rejection note), `ibpr_report_photos`, `ibpr_report_verifications`; `IbprSchemaTest` passed. | Phase 3, step 3.3 |
+| 2026-12-30 | Phase 3.3 complete: `RiskScoringService` (validates S/P/F against `risk_scale_items` dynamically for `ibpr`/`patrol`, computes `risk_point` & resolves `RiskLevel` server-side) + `RiskScoringServiceTest`. | Phase 3, step 3.4 |
